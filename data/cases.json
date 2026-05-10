@@ -1,0 +1,219 @@
+[
+  {
+    "name": "新建用例",
+    "config": {
+      "url": "ws://localhost:8080",
+      "timeout": 30,
+      "heartbeatInterval": 30,
+      "heartbeatMessage": "{\"type\":\"ping\"}"
+    },
+    "templates": [
+      {
+        "id": "1",
+        "name": "初始消息",
+        "content": "{\"type\":\"hello\",\"userId\":\"{{userId}}\"}"
+      },
+      {
+        "id": "2",
+        "name": "认证消息",
+        "content": "{\"type\":\"auth\",\"token\":\"test-token-123\"}"
+      },
+      {
+        "id": "3",
+        "name": "普通消息",
+        "content": "{\"type\":\"message\",\"content\":\"Hello Server!\"}"
+      },
+      {
+        "id": "1778422214758",
+        "name": "中间回复值",
+        "content": "{\"type\":\"message\",\"content\":\"Hello Server!\"}\n"
+      }
+    ],
+    "variables": {},
+    "responseRules": [
+      {
+        "id": "1",
+        "name": "欢迎消息回复",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "pong"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"ack\",\"userId\":\"{{userId}}\"}",
+        "extractions": [
+          {
+            "name": "userId",
+            "path": "userId"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "name": "错误消息处理",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "error"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"retry\"}",
+        "extractions": []
+      }
+    ],
+    "employeeId": "123",
+    "updatedAt": "2026-05-10T14:11:19.407Z",
+    "id": "1778422153199",
+    "createdAt": "2026-05-10T14:09:34.736Z"
+  },
+  {
+    "name": "新建用例121",
+    "config": {
+      "url": "ws://localhost:8080",
+      "timeout": 30,
+      "heartbeatInterval": 30,
+      "heartbeatMessage": "{\"type\":\"ping\"}"
+    },
+    "templates": [
+      {
+        "id": "1",
+        "name": "初始消息",
+        "content": "{\"type\":\"hello\",\"userId\":\"{{userId}}\"}"
+      },
+      {
+        "id": "2",
+        "name": "认证消息",
+        "content": "{\"type\":\"auth\",\"token\":\"test-token-123\"}"
+      },
+      {
+        "id": "3",
+        "name": "普通消息",
+        "content": "{\"type\":\"message\",\"content\":\"Hello Server!\"}"
+      }
+    ],
+    "variables": {},
+    "responseRules": [
+      {
+        "id": "1",
+        "name": "欢迎消息回复",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "welcome"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"ack\",\"userId\":\"{{userId}}\"}",
+        "extractions": [
+          {
+            "name": "userId",
+            "path": "userId"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "name": "错误消息处理",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "error"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"retry\"}",
+        "extractions": []
+      }
+    ],
+    "employeeId": "123",
+    "updatedAt": "2026-05-10T14:11:25.915Z",
+    "id": "1778422153200",
+    "createdAt": "2026-05-10T14:11:25.915Z"
+  },
+  {
+    "name": "新建用例",
+    "config": {
+      "url": "ws://localhost:8080",
+      "timeout": 30,
+      "heartbeatInterval": 30,
+      "heartbeatMessage": "{\"type\":\"ping\"}"
+    },
+    "templates": [
+      {
+        "id": "1",
+        "name": "初始消息",
+        "content": "{\"type\":\"hello\",\"userId\":\"{{userId}}\"}"
+      },
+      {
+        "id": "2",
+        "name": "认证消息",
+        "content": "{\"type\":\"auth\",\"token\":\"test-token-123\"}"
+      },
+      {
+        "id": "3",
+        "name": "普通消息",
+        "content": "{\"type\":\"message\",\"content\":\"Hello Server!\"}"
+      }
+    ],
+    "variables": {},
+    "responseRules": [
+      {
+        "id": "1",
+        "name": "欢迎消息回复",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "welcome"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"ack\",\"userId\":\"{{userId}}\"}",
+        "extractions": [
+          {
+            "name": "userId",
+            "path": "userId"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "name": "错误消息处理",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "error"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"retry\"}",
+        "extractions": []
+      },
+      {
+        "id": "1778423594767",
+        "name": "新规则",
+        "conditions": [
+          {
+            "field": "type",
+            "operator": "==",
+            "value": "pong"
+          }
+        ],
+        "conditionLogic": "AND",
+        "replyTemplate": "{\"type\":\"retry\"}",
+        "extractions": []
+      }
+    ],
+    "employeeId": "1121",
+    "updatedAt": "2026-05-10T14:33:48.848Z",
+    "id": "1778422153201",
+    "createdAt": "2026-05-10T14:33:48.848Z"
+  }
+]
