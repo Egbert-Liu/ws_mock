@@ -1,0 +1,37 @@
+.layout {
+  min-height: 100vh;
+}
+
+.layout.dark {
+  background: #141414;
+}
+
+.mainLayout {
+  background: transparent;
+  height: calc(100vh - 64px);
+}
+
+.tabNavContainer {
+  background: var(--ant-color-bg-container);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+  padding: 0 16px;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: row;
+  background: transparent;
+  height: 100%;
+}
+
+.content {
+  flex: 1;
+  padding: 16px;
+  background: var(--ant-color-bg-container);
+  border-radius: 8px;
+  margin: 16px;
+  margin-right: 0;
+  height: calc(100% - 32px);
+  box-sizing: border-box;
+  overflow: visible;
+}
