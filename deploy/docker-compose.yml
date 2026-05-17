@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ws_mock_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ws_mock_trae
+      MYSQL_USER: wsmock
+      MYSQL_PASSWORD: wsmock123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - ws_mock_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: ws_mock_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - ws_mock_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    container_name: ws_mock_backend
+    environment:
+      DATABASE_URL: mysql+aiomysql://wsmock:wsmock123@mysql:3306/ws_mock_trae
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: your-production-secret-key-change-me
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ws_mock_network
+    volumes:
+      - ../backend:/app
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    container_name: ws_mock_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - ws_mock_network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  ws_mock_network:
+    driver: bridge
